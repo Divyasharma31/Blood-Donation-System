@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Hospital Portal</h2>
+<p><strong>{{ session.email }}</strong></p>
+
+
+<form method="post" class="row row-cols-lg-auto g-3 align-items-center mb-4">
+    <div class="col-12">
+        <label for="blood_type" class="form-label">Blood Types:</label>
+        <select name="blood_type" id="blood_type" class="form-select" multiple required>
+            {% set blood_options = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] %}
+            {% for bt in blood_options %}
+            <option value="{{ bt }}" {% if bt in selected_blood_types %}selected{% endif %}>{{ bt }}</option>
+            {% endfor %}
+        </select>
+        <div class="form-text">Hold Ctrl (Cmd) to select multiple</div>
+    </div>
+    <div class="col-12">
+        <label for="radius" class="form-label">Radius (km):</label>
+        <input type="number" min="1" max="500" class="form-control" name="radius" id="radius" value="{{ radius_km }}" required>
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary mt-4">Search Donors</button>
+    </div>
+</form>
+
+
+<h5>Available Donors (O+ and O- within 50 km)</h5>
+{% if donors %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Blood Type</th>
+            <th>Distance</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in donors %}
+        <tr>
+            <td>{{ d.name }}</td>
+            <td>{{ d.email }}</td>
+            <td><span class="badge bg-danger">{{ d.blood_type }}</span></td>
+            <td>{{ d.distance_km }} km</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-secondary">No donors available right now.</div>
+{% endif %}
+
+<h5 class="mt-4">Available Blood Stock</h5>
+{% if blood_stock %}
+<table class="table table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Blood Type</th>
+            <th>Units Available</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for stock in blood_stock %}
+        <tr>
+            <td>{{ stock.blood_type }}</td>
+            <td>{{ stock.units }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-secondary">No blood stock records available.</div>
+{% endif %}
+
+<div class="mt-4">
+    <a href="/request_blood" class="btn btn-info">Request Blood</a>
+</div>
+{% endblock %}

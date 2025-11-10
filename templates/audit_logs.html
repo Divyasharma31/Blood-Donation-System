@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Audit Logs{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Audit Logs</h2>
+    {% if logs %}
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>User ID</th>
+                <th>User Name</th>
+                <th>Action</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.timestamp }}</td>
+                <td>{{ log.user_id }}</td>
+                <td>{{ log.user_name if log.user_name else 'N/A' }}</td>
+                <td>{{ log.action }}</td>
+                <td>{{ log.details }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No audit logs found.</p>
+    {% endif %}
+</div>
+{% endblock %}

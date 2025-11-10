@@ -1,0 +1,32 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+ENV/
+env/
+.venv/
+.env
+# Flask instance and configuration
+instance/
+*.cfg
+*.env
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Database and sensitive files
+*.db
+*.sqlite3
+schema.sql
+
+# Log files
+*.log

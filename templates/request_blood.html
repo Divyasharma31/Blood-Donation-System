@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Request Blood{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header text-center bg-info text-white">
+                <h4>Request Blood</h4>
+            </div>
+            <div class="card-body">
+                <form method="post" action="/request_blood">
+                    <div class="mb-3">
+                        <label for="blood_type" class="form-label">Blood Type</label>
+                        <select name="blood_type" id="blood_type" class="form-select" required>
+                            <option value="" disabled selected>Select Blood Type</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="quantity" class="form-label">Quantity (Units)</label>
+                        <input type="number" min="1" name="quantity" id="quantity" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-info w-100 text-white">Submit Request</button>
+                </form>
+                <div class="text-center mt-3">
+                    <a href="/hospital" class="text-decoration-none">Back to Hospital Portal</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Donor Portal</h2>
+<p><strong>{{ session.email }}</strong></p>
+<h5>Nearby Hospitals Needing Your Blood</h5>
+{% if requests %}
+<table class="table table-hover table-sm">
+    <thead class="table-light">
+        <tr>
+            <th>Hospital</th>
+            <th>Blood Type</th>
+            <th>Units Needed</th>
+            <th>Distance</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in requests %}
+        <tr>
+            <td>{{ r.name }}</td>
+            <td><span class="badge bg-danger">{{ r.blood_type }}</span></td>
+            <td>{{ r.quantity }}</td>
+            <td><strong>{{ r.distance }} km</strong></td>
+            <td>
+                <form method="post" action="/donate">
+                    <input type="hidden" name="hospital_id" value="{{ r.hospital_id }}">
+                    <button class="btn btn-success btn-sm">Donate Now</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">No urgent requests nearby.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Register - Hospital{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header text-center bg-info text-white">
+                <h4>Hospital Registration</h4>
+            </div>
+            <div class="card-body">
+                <form method="post" action="/hospital_register">
+                    <div class="mb-3">
+                        <input type="text" name="name" class="form-control" placeholder="Hospital Name" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="email" name="email" class="form-control" placeholder="Email" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="password" name="password" class="form-control" placeholder="Password" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="number" step="any" name="latitude" class="form-control" placeholder="Latitude (e.g. 28.5672)" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="number" step="any" name="longitude" class="form-control" placeholder="Longitude (e.g. 77.2100)" required>
+                    </div>
+                    <button type="submit" class="btn btn-info w-100 text-white">Register Hospital</button>
+                </form>
+                <div class="text-center mt-3">
+                    <a href="/" class="text-decoration-none">Already have an account? Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

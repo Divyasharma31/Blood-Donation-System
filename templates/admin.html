@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="mb-4">Admin Dashboard</h2>
+        
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-white bg-primary">
+                    <div class="card-body">
+                        <h5>Total Donors</h5>
+                        <h3>{{ stats.donors }}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-success">
+                    <div class="card-body">
+                        <h5>Total Hospitals</h5>
+                        <h3>{{ stats.hospitals }}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-info">
+                    <div class="card-body">
+                        <h5>Total Donations</h5>
+                        <h3>{{ stats.donations }}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-warning">
+                    <div class="card-body">
+                        <h5>Pending Requests</h5>
+                        <h3>{{ stats.requests }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+<a href="/admin/requests" class="btn btn-warning mb-3">Manage Pending Requests</a>
+
+        <!-- Recent Activity -->
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5>Recent Donations</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_donations %}
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Donor</th>
+                            <th>Hospital</th>
+                            <th>Blood Type</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for d in recent_donations %}
+                        <tr>
+                            <td>{{ d.donor_name }}</td>
+                            <td>{{ d.hospital_name }}</td>
+                            <td><span class="badge bg-danger">{{ d.blood_type }}</span></td>
+                            <td>{{ d.donation_date }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p>No donations yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

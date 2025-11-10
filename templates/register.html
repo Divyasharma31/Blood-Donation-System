@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Donor Registration{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header text-center bg-success text-white">
+                <h4>Donor Registration</h4>
+            </div>
+            <div class="card-body">
+                <form method="post" action="/register">
+                    <div class="mb-3">
+                        <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="email" name="email" class="form-control" placeholder="Email" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="password" name="password" class="form-control" placeholder="Password" required>
+                    </div>
+                    <div class="mb-3">
+                        <select name="blood_type" class="form-select" required>
+                            <option value="" disabled selected>Select Blood Type</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <input type="number" step="any" name="latitude" class="form-control" placeholder="Latitude (e.g. 28.7041)" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="number" step="any" name="longitude" class="form-control" placeholder="Longitude (e.g. 77.1025)" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Register Donor</button>
+                </form>
+                <div class="text-center mt-3">
+                    <a href="/" class="text-decoration-none">Already have an account? Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
